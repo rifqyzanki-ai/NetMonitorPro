@@ -33,7 +33,8 @@ jobs:
           project_dir=$(find source -type f -name settings.gradle -printf '%h\n' | head -n 1)
           test -n "$project_dir"
           cd "$project_dir"
-          gradle assembleDebug
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
